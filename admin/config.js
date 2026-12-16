@@ -1,1 +1,1 @@
-window.__FIREBASE_CONFIG__=null;
+window.__FIREBASE_CONFIG__={apiKey:"AIzaSyA5cGyi1oABXudE76qfweMCXWqELdtplUI",authDomain:"nasheed100m-ec615.firebaseapp.com",projectId:"nasheed100m-ec615",storageBucket:"nasheed100m-ec615.firebasestorage.app",messagingSenderId:"160801165484",appId:"1:160801165484:web:69a37c2d7618fae4ba4f09"};
