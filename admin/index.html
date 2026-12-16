@@ -7,7 +7,7 @@
 body{margin:0;background:#0b0b0d;color:#f5f1ea;font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
 .loginwrap{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(720px 420px at 50% -8%,rgba(215,25,32,.34),rgba(215,25,32,0) 62%),linear-gradient(180deg,#160405 0,#0b0b0d 46%)}
 .login{width:100%;max-width:392px;background:#151518;padding:40px 34px 36px;text-align:center}
-.badge{width:92px;height:92px;margin:0 auto 20px;background:#d71920;border-radius:50%;padding:4px}
+.badge{width:92px;height:92px;margin:0 auto 20px;background:#d71920;border-radius:50%;padding:4px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.badge:active{cursor:grabbing}.dragghost{position:fixed;width:92px;height:92px;border-radius:50%;pointer-events:none;z-index:99;opacity:.92;transform:translate(-50%,-50%)}
 .badge img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#fff}
 .login h1{font-size:27px;line-height:1.15;margin:0;font-weight:800}
 .sub{margin:8px 0 30px;color:#a79f94;font-size:14px}
@@ -36,16 +36,16 @@ button.alt:hover{background:#303038}
 
 <main class="loginwrap" id="loginwrap">
   <form class="login" id="loginform" autocomplete="on">
-    <div class="badge"><img src="data:image/webp;base64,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" alt="Nasheed 100M"></div>
+    <div class="badge" id="logo"><img src="data:image/webp;base64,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" alt="Nasheed 100M"></div>
     <h1>Login</h1>
     <p class="sub">Nasheed 100M</p>
     <div class="field">
       <label for="email">Email</label>
-      <input id="email" type="email" autocomplete="username" placeholder="Email" required>
+      <input id="email" type="email" autocomplete="username" placeholder="Email" maxlength="254" spellcheck="false" required>
     </div>
     <div class="field">
       <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Password" maxlength="512" required>
     </div>
     <p class="err" id="loginmsg"></p>
     <button type="submit" id="loginbtn">Login</button>
@@ -81,9 +81,20 @@ async function openPanel(){
   posts=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,''))))).posts||[];
   $('loginwrap').hidden=true;$('panel').hidden=false;render();
 }
+
+let unlocked=false;
+const clean=v=>v.replace(/[<>"'`\\;(){}[\]\u0000-\u001f\u007f]/g,'');
+for(const id of ['email','password']){$(id).addEventListener('input',e=>{const c=clean(e.target.value);if(c!==e.target.value)e.target.value=c})}
+(()=>{const logo=$('logo'),btn=$('loginbtn');let ghost=null;
+const move=e=>{if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}};
+const end=e=>{if(!ghost)return;const r=btn.getBoundingClientRect();
+ if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)unlocked=true;
+ ghost.remove();ghost=null;removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end)};
+logo.addEventListener('pointerdown',e=>{e.preventDefault();ghost=logo.cloneNode(true);ghost.className='dragghost';document.body.append(ghost);move(e);
+ addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)});})();
 $('loginform').addEventListener('submit',async e=>{
-  e.preventDefault();$('loginmsg').textContent='';$('loginbtn').disabled=true;
-  const email=$('email').value.trim(),password=$('password').value;
+  e.preventDefault();if(!unlocked){$('loginmsg').textContent='Password is wrong';$('password').value='';return}$('loginmsg').textContent='';$('loginbtn').disabled=true;
+  const email=clean($('email').value.trim()),password=clean($('password').value);if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!password){$('loginmsg').textContent='Password is wrong';$('password').value='';$('loginbtn').disabled=false;return}
   try{
     if(window.__FIREBASE_CONFIG__){
       const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
@@ -101,7 +112,7 @@ $('loginform').addEventListener('submit',async e=>{
     }
     await openPanel();
     sessionStorage.setItem('n100m_token',token);
-  }catch(err){token='';sessionStorage.removeItem('n100m_token');$('loginmsg').textContent='Login failed';}
+  }catch(err){token='';sessionStorage.removeItem('n100m_token');$('loginmsg').textContent='Password is wrong';}
   $('password').value='';$('loginbtn').disabled=false;
 });
 $('logout').onclick=()=>{sessionStorage.removeItem('n100m_token');location.reload()};
@@ -111,6 +122,6 @@ $('add').onclick=()=>{const p={id:'p'+Date.now(),title:$('f_title').value.trim()
   posts.unshift(p);render();$('pubmsg').textContent='Added — press Publish.'};
 $('publish').onclick=async()=>{try{const content=btoa(unescape(encodeURIComponent(JSON.stringify({posts},null,2)+'\n')));
   const r=await gh('/repos/'+REPO+'/contents/posts.json',{method:'PUT',body:JSON.stringify({message:'Update posts via admin',content,sha})});
-  sha=r.content.sha;$('pubmsg').innerHTML='<span class="ok">Published. Website updates in ~1 minute.</span>';
+  sha=r.content.sha;$('pubmsg').textContent='Published. Website updates in ~1 minute.';
 }catch(e){$('pubmsg').textContent='Publish failed — login again.'}};
 </script></body></html>
