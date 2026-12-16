@@ -3,29 +3,50 @@
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <title>Login</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d0d0f;color:#f5f1ea;font-family:Inter,system-ui,sans-serif;min-height:100vh}
-.loginwrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login{width:100%;max-width:360px;background:#17171b;padding:34px 28px}
-.login h1{font-size:28px;margin:0 0 24px;text-align:center}
-label{display:block;margin:14px 0 6px;font-size:14px;color:#cfc8bd}
-input,textarea{width:100%;background:#222228;color:#fff;border:1px solid #3a3a42;padding:12px;font-size:16px}
-button{background:#d71920;color:#fff;border:0;padding:13px 18px;font-weight:700;cursor:pointer;width:100%;margin-top:22px;font-size:16px}
-button.alt{background:#2a2a31;width:auto;padding:10px 14px;font-size:14px;margin:8px 6px 0 0}
-.err{color:#ff7b72;text-align:center;min-height:20px;font-size:14px}
-.wrap{max-width:820px;margin:auto;padding:20px 14px 60px}
-.card{background:#17171b;padding:18px;margin:14px 0}
-.post{border-top:1px solid #333;padding:10px 0}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0d;color:#f5f1ea;font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
+.loginwrap{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(720px 420px at 50% -8%,rgba(215,25,32,.34),rgba(215,25,32,0) 62%),linear-gradient(180deg,#160405 0,#0b0b0d 46%)}
+.login{width:100%;max-width:392px;background:#151518;padding:40px 34px 36px;text-align:center}
+.badge{width:92px;height:92px;margin:0 auto 20px;background:#d71920;border-radius:50%;padding:4px}
+.badge img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;background:#fff}
+.login h1{font-size:27px;line-height:1.15;margin:0;font-weight:800}
+.sub{margin:8px 0 30px;color:#a79f94;font-size:14px}
+.field{text-align:left;margin-top:18px}
+label{display:block;margin:0 0 8px;font-size:13px;font-weight:600;color:#cfc8bd}
+input,textarea{width:100%;background:#222227;color:#fff;border:0;outline:0;padding:15px 16px;font-size:16px;font-family:inherit;transition:background .18s ease}
+input:focus,textarea:focus{background:#2b2b32}
+input::placeholder{color:#7d776d}
+button{background:#d71920;color:#fff;border:0;outline:0;padding:15px 18px;font-weight:700;cursor:pointer;width:100%;margin-top:26px;font-size:16px;font-family:inherit;transition:background .18s ease,transform .12s ease}
+button:hover{background:#ef222b}
+button:active{transform:scale(.99)}
+button:disabled{background:#5c3438;cursor:wait}
+button.alt{background:#26262c;width:auto;padding:11px 16px;font-size:14px;margin:10px 8px 0 0}
+button.alt:hover{background:#303038}
+.err{color:#ff8a80;min-height:20px;font-size:14px;margin:16px 0 0}
+.wrap{max-width:820px;margin:auto;padding:34px 18px 70px}
+.wrap h1{margin:0 0 20px;font-size:30px}
+.card{background:#151518;padding:26px;margin:14px 0}
+.card h3{margin:28px 0 4px}
+.post{background:#1d1d21;padding:16px;margin:0 0 10px;line-height:1.5}
+.post span{color:#a79f94}
 .ok{color:#7ee787}
+@media(max-width:480px){.login{padding:34px 24px 30px}.badge{width:84px;height:84px}}
 </style></head>
 <body>
 
 <main class="loginwrap" id="loginwrap">
   <form class="login" id="loginform" autocomplete="on">
+    <div class="badge"><img src="data:image/webp;base64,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" alt="Nasheed 100M"></div>
     <h1>Login</h1>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="username" required>
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" required>
+    <p class="sub">Nasheed 100M</p>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" placeholder="Email" required>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+    </div>
     <p class="err" id="loginmsg"></p>
     <button type="submit" id="loginbtn">Login</button>
   </form>
